@@ -1,6 +1,12 @@
 import axios from "axios";
-import {createContext, ReactNode, useContext, useEffect, useState} from "react";
-import {auth, verifyToken} from "../api/Endpoints";
+import {
+    createContext,
+    ReactNode,
+    useContext,
+    useEffect,
+    useState,
+} from "react";
+import { auth, verifyToken } from "../api/Endpoints";
 
 export type authContextType = {
     user: UserData | null;
@@ -20,10 +26,9 @@ const defaultValues: authContextType = {
     user: null,
     isAuthenticated: false,
     login: async () => {
-        throw new Error("Function not implemented.")
+        throw new Error("Function not implemented.");
     },
-    logout: () => {
-    },
+    logout: () => {},
     loading: false,
     error: null,
 };
@@ -36,9 +41,9 @@ export function useAuthContext() {
 
 type Props = {
     children: ReactNode;
-}
+};
 
-export function AuthProvider({children}: Props) {
+export function AuthProvider({ children }: Props) {
     const [user, setUser] = useState<UserData | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
@@ -51,7 +56,7 @@ export function AuthProvider({children}: Props) {
         if (storedToken) {
             verifyStoredToken(storedToken);
         } else {
-            setLoading(false)
+            setLoading(false);
         }
     }, []);
     const verifyStoredToken = async (token: string) => {
@@ -82,7 +87,7 @@ export function AuthProvider({children}: Props) {
         setLoading(true);
         setError(null); // Reset errors on each attempt
         try {
-            const response = await axios.post(auth, {email, password});
+            const response = await axios.post(auth, { email, password });
             const authToken = response.data;
 
             if (!authToken) {
@@ -90,7 +95,7 @@ export function AuthProvider({children}: Props) {
             }
 
             const responseUser = await axios.get(verifyToken, {
-                headers: {Authorization: `Bearer ${authToken}`},
+                headers: { Authorization: `Bearer ${authToken}` },
             });
 
             const userData: UserData = {
@@ -108,7 +113,10 @@ export function AuthProvider({children}: Props) {
             if (err instanceof Error) {
                 setError(err.message || "An error occurred during login.");
             } else if (axios.isAxiosError(err) && err.response) {
-                setError(err.response.data.message || "An error occurred during login.");
+                setError(
+                    err.response.data.message ||
+                        "An error occurred during login.",
+                );
             } else {
                 setError("An unknown error occurred.");
             }
@@ -133,8 +141,6 @@ export function AuthProvider({children}: Props) {
     };
 
     return (
-        <AuthContext.Provider value={values}>
-            {children}
-        </AuthContext.Provider>
+        <AuthContext.Provider value={values}>{children}</AuthContext.Provider>
     );
 }

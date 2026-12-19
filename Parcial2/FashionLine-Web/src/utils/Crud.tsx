@@ -1,21 +1,28 @@
 // src/utils/Crud.tsx
-import Swal from 'sweetalert2';
-import {createNewProduct, deleteProductById, updateExistingProduct} from '../api/Api';
-import {ProductDTO, UserData} from '../types/ApiResponse.tsx';
+import Swal from "sweetalert2";
+import {
+    createNewProduct,
+    deleteProductById,
+    updateExistingProduct,
+} from "../api/Api";
+import { ProductDTO, UserData } from "../types/ApiResponse.tsx";
 
-export const handleCreate = async (user: UserData | null, setProducts: React.Dispatch<React.SetStateAction<any[]>>) => {
+export const handleCreate = async (
+    user: UserData | null,
+    setProducts: React.Dispatch<React.SetStateAction<any[]>>,
+) => {
     if (!user) {
         Swal.fire({
-            title: '¡Error!',
-            text: 'No estás autenticado, por favor inicia sesión.',
-            icon: 'error',
-            confirmButtonText: 'Aceptar'
+            title: "¡Error!",
+            text: "No estás autenticado, por favor inicia sesión.",
+            icon: "error",
+            confirmButtonText: "Aceptar",
         });
         return;
     }
 
     try {
-        const {value: formData} = await Swal.fire({
+        const { value: formData } = await Swal.fire({
             title: "Create New Product",
             html: `
                 <input id="swal-input1" class="swal2-input" placeholder="Name">
@@ -27,16 +34,28 @@ export const handleCreate = async (user: UserData | null, setProducts: React.Dis
             `,
             focusConfirm: false,
             preConfirm: () => ({
-                name: (document.getElementById("swal-input1") as HTMLInputElement).value,
-                description: (document.getElementById("swal-input2") as HTMLInputElement).value,
-                price: (document.getElementById("swal-input3") as HTMLInputElement).value,
-                stock: (document.getElementById("swal-input4") as HTMLInputElement).value,
-                category: (document.getElementById("swal-input5") as HTMLInputElement).value,
-                size: (document.getElementById("swal-input6") as HTMLInputElement).value
+                name: (
+                    document.getElementById("swal-input1") as HTMLInputElement
+                ).value,
+                description: (
+                    document.getElementById("swal-input2") as HTMLInputElement
+                ).value,
+                price: (
+                    document.getElementById("swal-input3") as HTMLInputElement
+                ).value,
+                stock: (
+                    document.getElementById("swal-input4") as HTMLInputElement
+                ).value,
+                category: (
+                    document.getElementById("swal-input5") as HTMLInputElement
+                ).value,
+                size: (
+                    document.getElementById("swal-input6") as HTMLInputElement
+                ).value,
             }),
             showCancelButton: true,
             cancelButtonText: "Cancel",
-            confirmButtonText: "Create"
+            confirmButtonText: "Create",
         });
 
         if (formData) {
@@ -46,7 +65,7 @@ export const handleCreate = async (user: UserData | null, setProducts: React.Dis
                 price: formData.price.toString(),
                 stock: formData.stock.toString(),
                 category: formData.category,
-                size: formData.size
+                size: formData.size,
             };
 
             const response = await createNewProduct(user, newProductData);
@@ -57,14 +76,14 @@ export const handleCreate = async (user: UserData | null, setProducts: React.Dis
                     title: "Success!",
                     text: "Product created successfully.",
                     icon: "success",
-                    confirmButtonText: "Ok"
+                    confirmButtonText: "Ok",
                 });
             } else {
                 Swal.fire({
                     title: "Error!",
                     text: "There was a problem creating the product. Please try again.",
                     icon: "error",
-                    confirmButtonText: "Try Again"
+                    confirmButtonText: "Try Again",
                 });
             }
         }
@@ -74,7 +93,7 @@ export const handleCreate = async (user: UserData | null, setProducts: React.Dis
             title: "Error!",
             text: "Something went wrong while creating the product. Please try again later.",
             icon: "error",
-            confirmButtonText: "Ok"
+            confirmButtonText: "Ok",
         });
     }
 };
@@ -87,14 +106,14 @@ export const handleEdit = async (
     stock: string,
     category: string,
     size: string,
-    setProducts: React.Dispatch<React.SetStateAction<any[]>>
+    setProducts: React.Dispatch<React.SetStateAction<any[]>>,
 ) => {
     if (!user) {
         Swal.fire({
-            title: '¡Error!',
-            text: 'No estás autenticado, por favor inicia sesión.',
-            icon: 'error',
-            confirmButtonText: 'Aceptar'
+            title: "¡Error!",
+            text: "No estás autenticado, por favor inicia sesión.",
+            icon: "error",
+            confirmButtonText: "Aceptar",
         });
         return;
     }
@@ -103,7 +122,7 @@ export const handleEdit = async (
         const priceAsNumber = parseFloat(price);
         const stockAsNumber = parseInt(stock);
 
-        const {value: formData} = await Swal.fire({
+        const { value: formData } = await Swal.fire({
             title: "Edit Product",
             html: `
                 <input id="swal-input1" class="swal2-input" value="${name}" placeholder="Name">
@@ -115,16 +134,28 @@ export const handleEdit = async (
             `,
             focusConfirm: false,
             preConfirm: () => ({
-                name: (document.getElementById("swal-input1") as HTMLInputElement).value,
-                description: (document.getElementById("swal-input2") as HTMLInputElement).value,
-                price: (document.getElementById("swal-input3") as HTMLInputElement).value,
-                stock: (document.getElementById("swal-input4") as HTMLInputElement).value,
-                category: (document.getElementById("swal-input5") as HTMLInputElement).value,
-                size: (document.getElementById("swal-input6") as HTMLInputElement).value
+                name: (
+                    document.getElementById("swal-input1") as HTMLInputElement
+                ).value,
+                description: (
+                    document.getElementById("swal-input2") as HTMLInputElement
+                ).value,
+                price: (
+                    document.getElementById("swal-input3") as HTMLInputElement
+                ).value,
+                stock: (
+                    document.getElementById("swal-input4") as HTMLInputElement
+                ).value,
+                category: (
+                    document.getElementById("swal-input5") as HTMLInputElement
+                ).value,
+                size: (
+                    document.getElementById("swal-input6") as HTMLInputElement
+                ).value,
             }),
             showCancelButton: true,
             cancelButtonText: "Cancel",
-            confirmButtonText: "Save"
+            confirmButtonText: "Save",
         });
 
         if (formData) {
@@ -135,29 +166,35 @@ export const handleEdit = async (
                 price: formData.price.toString(),
                 stock: formData.stock.toString(),
                 category: formData.category,
-                size: formData.size
+                size: formData.size,
             };
 
-            const response = await updateExistingProduct(user, id, updatedProductData);
+            const response = await updateExistingProduct(
+                user,
+                id,
+                updatedProductData,
+            );
 
             if (response) {
                 setProducts((prevProducts) =>
                     prevProducts.map((product) =>
-                        product.id === id ? {...product, ...updatedProductData} : product
-                    )
+                        product.id === id
+                            ? { ...product, ...updatedProductData }
+                            : product,
+                    ),
                 );
                 Swal.fire({
                     title: "Success!",
                     text: "Product updated successfully.",
                     icon: "success",
-                    confirmButtonText: "Ok"
+                    confirmButtonText: "Ok",
                 });
             } else {
                 Swal.fire({
                     title: "Error!",
                     text: "There was a problem updating the product. Please try again.",
                     icon: "error",
-                    confirmButtonText: "Try Again"
+                    confirmButtonText: "Try Again",
                 });
             }
         }
@@ -167,58 +204,64 @@ export const handleEdit = async (
             title: "Error!",
             text: "Something went wrong while updating the product. Please try again later.",
             icon: "error",
-            confirmButtonText: "Ok"
+            confirmButtonText: "Ok",
         });
     }
 };
 
-export const handleDelete = async (user: UserData | null, id: string, setProducts: React.Dispatch<React.SetStateAction<any[]>>) => {
+export const handleDelete = async (
+    user: UserData | null,
+    id: string,
+    setProducts: React.Dispatch<React.SetStateAction<any[]>>,
+) => {
     if (!user) {
         Swal.fire({
-            title: '¡Error!',
-            text: 'No estás autenticado, por favor inicia sesión.',
-            icon: 'error',
-            confirmButtonText: 'Aceptar'
+            title: "¡Error!",
+            text: "No estás autenticado, por favor inicia sesión.",
+            icon: "error",
+            confirmButtonText: "Aceptar",
         });
         return;
     }
 
     const result = await Swal.fire({
-        title: '¿Estás seguro?',
-        text: 'Este producto será eliminado permanentemente.',
-        icon: 'warning',
+        title: "¿Estás seguro?",
+        text: "Este producto será eliminado permanentemente.",
+        icon: "warning",
         showCancelButton: true,
-        confirmButtonText: 'Sí, eliminar',
-        cancelButtonText: 'Cancelar',
-        confirmButtonColor: '#d33', // Color rojo para el botón de confirmación
-        cancelButtonColor: '#3085d6' // Color azul para el botón de cancelación
+        confirmButtonText: "Sí, eliminar",
+        cancelButtonText: "Cancelar",
+        confirmButtonColor: "#d33", // Color rojo para el botón de confirmación
+        cancelButtonColor: "#3085d6", // Color azul para el botón de cancelación
     });
     if (result.isConfirmed) {
         try {
             const response = await deleteProductById(user, id);
             if (response) {
-                setProducts((prevProducts) => prevProducts.filter((product) => product.id !== id));
+                setProducts((prevProducts) =>
+                    prevProducts.filter((product) => product.id !== id),
+                );
                 Swal.fire({
-                    title: '¡Éxito!',
-                    text: 'Producto eliminado con éxito.',
-                    icon: 'success',
-                    confirmButtonText: 'Aceptar'
+                    title: "¡Éxito!",
+                    text: "Producto eliminado con éxito.",
+                    icon: "success",
+                    confirmButtonText: "Aceptar",
                 });
             } else {
                 Swal.fire({
-                    title: '¡Error!',
-                    text: 'Hubo un problema al eliminar el producto.',
-                    icon: 'error',
-                    confirmButtonText: 'Aceptar'
+                    title: "¡Error!",
+                    text: "Hubo un problema al eliminar el producto.",
+                    icon: "error",
+                    confirmButtonText: "Aceptar",
                 });
             }
         } catch (error) {
-            console.error('Error al eliminar el producto:', error);
+            console.error("Error al eliminar el producto:", error);
             Swal.fire({
-                title: '¡Error!',
-                text: 'Hubo un error al intentar eliminar el producto.',
-                icon: 'error',
-                confirmButtonText: 'Aceptar'
+                title: "¡Error!",
+                text: "Hubo un error al intentar eliminar el producto.",
+                icon: "error",
+                confirmButtonText: "Aceptar",
             });
         }
     }

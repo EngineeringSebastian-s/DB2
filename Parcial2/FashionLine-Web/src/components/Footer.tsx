@@ -1,5 +1,4 @@
 export default function Footer() {
-
     return (
         <>
             <style>{`
@@ -29,5 +28,5 @@ export default function Footer() {
                 </div>
             </div>
         </>
-    )
+    );
 }

@@ -5,7 +5,7 @@ import Login from "./Login.tsx";
 import Loading from "../components/Loading.tsx";
 import Header from "../components/Header.tsx";
 import Footer from "../components/Footer.tsx";
-import 'bootstrap/dist/css/bootstrap.min.css';
+import "bootstrap/dist/css/bootstrap.min.css";
 export default function Root() {
     const { isAuthenticated, loading } = useAuthContext();
     const navigate = useNavigate();
@@ -24,34 +24,34 @@ export default function Root() {
                 <div
                     className="container-fluid text-light pl-5"
                     style={{
-                        backgroundColor: '#016960',
-                        minHeight: '100vh',
-                        height: '100%',
+                        backgroundColor: "#016960",
+                        minHeight: "100vh",
+                        height: "100%",
                         padding: 0,
                         margin: 0,
                     }}
                 >
-                    <Header/>
+                    <Header />
 
                     <div
                         className="container-fluid text-light p-5"
                         style={{
-                            backgroundColor: '#016960',
-                            minHeight: '80vh',
-                            height: '100%',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'space-between',
+                            backgroundColor: "#016960",
+                            minHeight: "80vh",
+                            height: "100%",
+                            display: "flex",
+                            flexDirection: "column",
+                            justifyContent: "space-between",
                         }}
                     >
                         <div className="grid text-center container-sm">
-                            <Outlet/>
+                            <Outlet />
                         </div>
                     </div>
-                    <Footer/>
+                    <Footer />
                 </div>
             ) : (
-                <Login/>
+                <Login />
             )}
         </>
     );

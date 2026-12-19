@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import Loading from "../components/Loading";
 
 export default function Login() {
-
     const { login, isAuthenticated, error, loading } = useAuthContext();
     const navigate = useNavigate();
 
@@ -13,7 +12,7 @@ export default function Login() {
 
     useEffect(() => {
         if (isAuthenticated) {
-            navigate("/home")
+            navigate("/home");
         }
     }, [isAuthenticated]);
 
@@ -23,7 +22,7 @@ export default function Login() {
 
     const handleChangePassword = (e: FormEvent<HTMLInputElement>) => {
         setPassword(e.currentTarget.value);
-    }
+    };
 
     const handleSubmit = async (e: SyntheticEvent) => {
         e.preventDefault();
@@ -31,9 +30,9 @@ export default function Login() {
         await login(email, password)
             .then((r: unknown) => console.log(r))
             .catch((error: unknown) => console.log(error));
-    }
+    };
 
-    if (loading) return (<Loading />);
+    if (loading) return <Loading />;
 
     return (
         <>
@@ -62,7 +61,12 @@ export default function Login() {
                         <h2 className="text-center">Login</h2>
 
                         {/* Email Field */}
-                        <label htmlFor="email" className="form-label mt-4 fw-semibold">Email address</label>
+                        <label
+                            htmlFor="email"
+                            className="form-label mt-4 fw-semibold"
+                        >
+                            Email address
+                        </label>
                         <input
                             type="email"
                             className="form-control"
@@ -73,7 +77,12 @@ export default function Login() {
                         />
 
                         {/* Password Field */}
-                        <label htmlFor="password" className="form-label mt-3 fw-semibold">Password</label>
+                        <label
+                            htmlFor="password"
+                            className="form-label mt-3 fw-semibold"
+                        >
+                            Password
+                        </label>
                         <input
                             type="password"
                             className="form-control"
@@ -84,20 +93,36 @@ export default function Login() {
 
                         {/* Remember Me */}
                         <div className="form-check">
-                            <input className="form-check-input" type="checkbox" id="rememberMe" />
-                            <label className="form-check-label" htmlFor="rememberMe">Remember me</label>
+                            <input
+                                className="form-check-input"
+                                type="checkbox"
+                                id="rememberMe"
+                            />
+                            <label
+                                className="form-check-label"
+                                htmlFor="rememberMe"
+                            >
+                                Remember me
+                            </label>
                         </div>
 
                         {/* Error Message */}
-                        {error && <p className="mt-10 text-center text-sm text-red-500">{error}</p>}
+                        {error && (
+                            <p className="mt-10 text-center text-sm text-red-500">
+                                {error}
+                            </p>
+                        )}
 
                         {/* Submit Button */}
-                        <button type="submit" className="form-control btn-color text-light mt-3">
+                        <button
+                            type="submit"
+                            className="form-control btn-color text-light mt-3"
+                        >
                             {loading ? "Loading..." : "Sign in"}
                         </button>
                     </div>
                 </form>
             </div>
         </>
-    )
+    );
 }

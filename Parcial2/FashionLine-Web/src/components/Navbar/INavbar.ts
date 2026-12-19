@@ -4,7 +4,6 @@ export interface SidebarProps {
     paths: string[];
 }
 
-
 export interface SidebarInterface {
     render(): JSX.Element;
 }

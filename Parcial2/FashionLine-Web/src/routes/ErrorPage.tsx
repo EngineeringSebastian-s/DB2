@@ -14,7 +14,9 @@ export default function ErrorPage() {
             <h1>Oops!</h1>
             <p>Sorry, an unexpected error has occurred.</p>
             <p>
-                <i>{error instanceof Error ? error.message : "Unknown error"}</i>
+                <i>
+                    {error instanceof Error ? error.message : "Unknown error"}
+                </i>
             </p>
         </div>
     );
