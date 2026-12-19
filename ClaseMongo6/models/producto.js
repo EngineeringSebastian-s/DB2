@@ -1,18 +1,17 @@
-const mongoose = require('mongoose')
+const mongoose = require("mongoose");
 
 const tiendaSchema = new mongoose.Schema({
-    nombre:{
+    nombre: {
         type: String,
         require: true,
-        trim: true
+        trim: true,
     },
-    precio:{
+    precio: {
         type: Number,
         require: true,
-    }
+    },
 });
 
-const ModelTienda = mongoose.model('productos', tiendaSchema);
+const ModelTienda = mongoose.model("productos", tiendaSchema);
 
 module.exports = ModelTienda;
-

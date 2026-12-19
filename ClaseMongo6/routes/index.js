@@ -1,6 +1,6 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
-const ModelTienda = require('../models/producto'); // Modelo de Mongoose
+const ModelTienda = require("../models/producto"); // Modelo de Mongoose
 
 // Obtener todos los productos
 router.get("/tienda", async (req, res) => {
@@ -8,8 +8,10 @@ router.get("/tienda", async (req, res) => {
         const productos = await ModelTienda.find();
         res.status(200).json(productos);
     } catch (error) {
-        console.error('Error al obtener los productos:', error);
-        res.status(500).json({ error: 'Hubo un problema al obtener los productos.' });
+        console.error("Error al obtener los productos:", error);
+        res.status(500).json({
+            error: "Hubo un problema al obtener los productos.",
+        });
     }
 });
 
@@ -21,14 +23,16 @@ router.post("/guardar", async (req, res) => {
         const nuevoProducto = new ModelTienda({
             nombre,
             precio,
-            descripcion
+            descripcion,
         });
 
         await nuevoProducto.save();
-        res.status(201).json({ mensaje: 'Producto guardado exitosamente.' });
+        res.status(201).json({ mensaje: "Producto guardado exitosamente." });
     } catch (error) {
-        console.error('Error al guardar el producto:', error);
-        res.status(500).json({ error: 'Hubo un problema al guardar el producto.' });
+        console.error("Error al guardar el producto:", error);
+        res.status(500).json({
+            error: "Hubo un problema al guardar el producto.",
+        });
     }
 });
 
@@ -39,23 +43,28 @@ router.put("/actualizar/:id", async (req, res) => {
 
     try {
         const productoActualizado = await ModelTienda.findByIdAndUpdate(
-            id, 
+            id,
             {
                 nombre: nuevoNombre,
                 precio: nuevoPrecio,
-                descripcion: nuevaDescripcion
-            }, 
-            { new: true } // Para devolver el documento actualizado
+                descripcion: nuevaDescripcion,
+            },
+            { new: true }, // Para devolver el documento actualizado
         );
 
         if (!productoActualizado) {
-            return res.status(404).json({ error: 'Producto no encontrado.' });
+            return res.status(404).json({ error: "Producto no encontrado." });
         }
 
-        res.status(200).json({ mensaje: 'Producto actualizado exitosamente.', productoActualizado });
+        res.status(200).json({
+            mensaje: "Producto actualizado exitosamente.",
+            productoActualizado,
+        });
     } catch (error) {
-        console.error('Error al actualizar el producto:', error);
-        res.status(500).json({ error: 'Hubo un problema al actualizar el producto.' });
+        console.error("Error al actualizar el producto:", error);
+        res.status(500).json({
+            error: "Hubo un problema al actualizar el producto.",
+        });
     }
 });
 
@@ -67,13 +76,15 @@ router.delete("/eliminar/:id", async (req, res) => {
         const productoEliminado = await ModelTienda.findByIdAndDelete(id);
 
         if (!productoEliminado) {
-            return res.status(404).json({ error: 'Producto no encontrado.' });
+            return res.status(404).json({ error: "Producto no encontrado." });
         }
 
-        res.status(200).json({ mensaje: 'Producto eliminado exitosamente.' });
+        res.status(200).json({ mensaje: "Producto eliminado exitosamente." });
     } catch (error) {
-        console.error('Error al eliminar el producto:', error);
-        res.status(500).json({ error: 'Hubo un problema al eliminar el producto.' });
+        console.error("Error al eliminar el producto:", error);
+        res.status(500).json({
+            error: "Hubo un problema al eliminar el producto.",
+        });
     }
 });
 
