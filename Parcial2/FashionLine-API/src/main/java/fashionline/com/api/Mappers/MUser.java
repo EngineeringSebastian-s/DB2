@@ -2,12 +2,13 @@ package fashionline.com.api.Mappers;
 
 import fashionline.com.api.Models.DTO.UserDTO;
 import fashionline.com.api.Models.Entity.User;
+
 import org.bson.types.ObjectId;
 import org.springframework.stereotype.Component;
 
 /**
- * Clase que mapea entre entidades User y objetos DTO UserDTO.
- * Esta clase es responsable de convertir los datos entre la capa de persistencia y la capa de presentación.
+ * Clase que mapea entre entidades User y objetos DTO UserDTO. Esta clase es responsable de
+ * convertir los datos entre la capa de persistencia y la capa de presentación.
  */
 @Component
 public class MUser {

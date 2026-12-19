@@ -1,7 +1,9 @@
 package fashionline.com.api.Security.headers;
 
 import jakarta.servlet.http.HttpServletRequest;
+
 import lombok.NonNull;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.cors.CorsConfiguration;
@@ -9,7 +11,6 @@ import org.springframework.web.cors.CorsConfigurationSource;
 
 import java.util.Arrays;
 import java.util.List;
-
 
 @Component
 public class CorsConfig implements CorsConfigurationSource {
@@ -32,5 +33,4 @@ public class CorsConfig implements CorsConfigurationSource {
         config.setAllowCredentials(true);
         return config;
     }
-
 }

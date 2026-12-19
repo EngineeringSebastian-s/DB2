@@ -1,10 +1,12 @@
 package fashionline.com.api.Models.Entity;
 
 import jakarta.validation.constraints.*;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -50,7 +52,7 @@ public class Product implements Serializable {
     public Product(String id) {
         if (id != null) {
             this.id = new ObjectId(id);
-        }else{
+        } else {
             this.id = new ObjectId();
         }
     }

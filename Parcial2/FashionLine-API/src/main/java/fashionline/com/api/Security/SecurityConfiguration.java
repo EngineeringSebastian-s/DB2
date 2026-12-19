@@ -3,6 +3,7 @@ package fashionline.com.api.Security;
 import fashionline.com.api.Models.DAO.Service.SUser;
 import fashionline.com.api.Security.headers.CorsConfig;
 import fashionline.com.api.Security.jwt.JwtAuthFilter;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -31,7 +32,8 @@ public class SecurityConfiguration {
     private final JwtAuthFilter jwtAuthFilter;
     private final SUser serviceUser;
 
-    public SecurityConfiguration(CorsConfig corsConfig, JwtAuthFilter jwtAuthFilter, SUser serviceUser) {
+    public SecurityConfiguration(
+            CorsConfig corsConfig, JwtAuthFilter jwtAuthFilter, SUser serviceUser) {
         this.corsConfig = corsConfig;
         this.jwtAuthFilter = jwtAuthFilter;
         this.serviceUser = serviceUser;
@@ -41,8 +43,8 @@ public class SecurityConfiguration {
     private String publicRoutes;
 
     /**
-     * Configura la seguridad de las solicitudes HTTP para la aplicación.
-     * Este bean define las políticas de autorización, autenticación y manejo de sesiones.
+     * Configura la seguridad de las solicitudes HTTP para la aplicación. Este bean define las
+     * políticas de autorización, autenticación y manejo de sesiones.
      *
      * @param httpSec La configuración de seguridad HTTP.
      * @return Un objeto {@link SecurityFilterChain} configurado con las políticas de seguridad.
@@ -59,22 +61,26 @@ public class SecurityConfiguration {
             publicRoutesList = List.of(publicRoutes);
         }
 
-        return httpSec
-                .csrf(AbstractHttpConfigurer::disable)
+        return httpSec.csrf(AbstractHttpConfigurer::disable)
                 .cors(c -> c.configurationSource(corsConfig))
                 .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry -> {
-                    authorizationManagerRequestMatcherRegistry.requestMatchers(publicRoutesList.toArray(new String[0])).permitAll();
+                    authorizationManagerRequestMatcherRegistry
+                            .requestMatchers(publicRoutesList.toArray(new String[0]))
+                            .permitAll();
                     authorizationManagerRequestMatcherRegistry.anyRequest().authenticated();
                 })
                 .httpBasic(Customizer.withDefaults())
-                .sessionManagement(httpSecuritySessionManagementConfigurer -> httpSecuritySessionManagementConfigurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .sessionManagement(httpSecuritySessionManagementConfigurer ->
+                        httpSecuritySessionManagementConfigurer.sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS))
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 
     /**
-     * Configura un proveedor de autenticación utilizando DaoAuthenticationProvider.
-     * Este bean es responsable de autenticar a los usuarios basándose en los datos de usuario proporcionados por {@link SUser}.
+     * Configura un proveedor de autenticación utilizando DaoAuthenticationProvider. Este bean es
+     * responsable de autenticar a los usuarios basándose en los datos de usuario proporcionados por
+     * {@link SUser}.
      *
      * @return Un objeto {@link AuthenticationProvider} configurado.
      */
@@ -87,8 +93,8 @@ public class SecurityConfiguration {
     }
 
     /**
-     * Configura un codificador de contraseñas utilizando {@link BCryptPasswordEncoder}.
-     * Este bean es responsable de encriptar las contraseñas de los usuarios.
+     * Configura un codificador de contraseñas utilizando {@link BCryptPasswordEncoder}. Este bean
+     * es responsable de encriptar las contraseñas de los usuarios.
      *
      * @return Un objeto {@link PasswordEncoder} que usa BCrypt para encriptar las contraseñas.
      */

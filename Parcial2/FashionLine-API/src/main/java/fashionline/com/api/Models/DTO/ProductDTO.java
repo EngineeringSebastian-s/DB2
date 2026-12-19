@@ -1,7 +1,9 @@
 package fashionline.com.api.Models.DTO;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+
 import io.swagger.v3.oas.annotations.media.Schema;
+
 import lombok.Data;
 
 @Data
@@ -14,7 +16,9 @@ public class ProductDTO {
     @Schema(description = "Nombre del producto", example = "Camiseta de Algodón")
     private String name;
 
-    @Schema(description = "Descripción del producto", example = "Camiseta de algodón 100% en varios colores.")
+    @Schema(
+            description = "Descripción del producto",
+            example = "Camiseta de algodón 100% en varios colores.")
     private String description;
 
     @Schema(description = "Precio del producto", example = "19.99", type = "string")

@@ -1,21 +1,21 @@
 package fashionline.com.api.Validation;
 
 import jakarta.validation.ValidationException;
+
 import org.bson.types.ObjectId;
 
 import java.util.regex.Pattern;
 
 /**
- * Validación para usuarios, encargada de realizar las validaciones necesarias
- * en los campos del usuario (como el correo electrónico y el ID).
+ * Validación para usuarios, encargada de realizar las validaciones necesarias en los campos del
+ * usuario (como el correo electrónico y el ID).
  */
 public class VUser {
 
     /**
-     * Patrón para validar correos electrónicos:
-     * - Asegura que haya un texto antes y después del símbolo @.
-     * - Requiere un dominio válido con un punto (.) después del símbolo @.
-     * - No permite espacios en ninguna parte del correo.
+     * Patrón para validar correos electrónicos: - Asegura que haya un texto antes y después del
+     * símbolo @. - Requiere un dominio válido con un punto (.) después del símbolo @. - No permite
+     * espacios en ninguna parte del correo.
      */
     private static final String EMAIL_PATTERN = "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$";
 
@@ -27,7 +27,11 @@ public class VUser {
      */
     public static void validateId(String id) {
         if (!ObjectId.isValid(id)) {
-            throw new ValidationException("El ID '" + id + "' no es válido. Asegúrate de que tiene 24 caracteres y solo incluye dígitos hexadecimales (0-9, a-f, A-F).");
+            throw new ValidationException(
+                    "El ID '"
+                            + id
+                            + "' no es válido. Asegúrate de que tiene 24 caracteres y solo incluye"
+                            + " dígitos hexadecimales (0-9, a-f, A-F).");
         }
     }
 
@@ -39,8 +43,10 @@ public class VUser {
      */
     public static void validateEmail(String email) {
         if (!Pattern.matches(EMAIL_PATTERN, email)) {
-            throw new ValidationException("El correo electrónico '" + email + "' no es válido. Asegúrate de que sigue el formato correcto.");
+            throw new ValidationException(
+                    "El correo electrónico '"
+                            + email
+                            + "' no es válido. Asegúrate de que sigue el formato correcto.");
         }
     }
 }
-

@@ -4,12 +4,12 @@ import fashionline.com.api.Models.DTO.ProductDTO;
 import fashionline.com.api.Models.Entity.Category;
 import fashionline.com.api.Models.Entity.Product;
 import fashionline.com.api.Models.Entity.Size;
-import org.bson.types.ObjectId;
+
 import org.springframework.stereotype.Component;
 
 /**
- * Clase que mapea entre entidades Product y objetos DTO ProductDTO.
- * Esta clase es responsable de convertir los datos entre la capa de persistencia y la capa de presentación.
+ * Clase que mapea entre entidades Product y objetos DTO ProductDTO. Esta clase es responsable de
+ * convertir los datos entre la capa de persistencia y la capa de presentación.
  */
 @Component
 public class MProduct {

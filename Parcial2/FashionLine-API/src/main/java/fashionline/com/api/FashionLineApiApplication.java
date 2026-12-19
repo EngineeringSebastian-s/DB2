@@ -1,6 +1,7 @@
 package fashionline.com.api;
 
 import io.github.cdimascio.dotenv.Dotenv;
+
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.data.mongodb.repository.config.EnableMongoRepositories;
@@ -40,7 +41,8 @@ public class FashionLineApiApplication {
         System.setProperty("SECURITY_PUBLIC_ROUTES", dotenv.get("SECURITY_PUBLIC_ROUTES"));
 
         // Http Headers
-        System.setProperty("HEADER_CORS_ALLOWED_ORIGINS", dotenv.get("HEADER_CORS_ALLOWED_ORIGINS"));
+        System.setProperty(
+                "HEADER_CORS_ALLOWED_ORIGINS", dotenv.get("HEADER_CORS_ALLOWED_ORIGINS"));
 
         // Debug
         System.setProperty("DEBUGGER_MODE", dotenv.get("DEBUGGER_MODE"));
